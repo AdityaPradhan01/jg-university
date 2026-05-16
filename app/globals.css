@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0F;
+    color: #FDFAF5;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0F;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4A017;
+    border-radius: 2px;
+  }
+
+  select option {
+    background: #1A1A2E;
+    color: #FDFAF5;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes blobPulse {
+    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    33%       { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    66%       { border-radius: 20% 60% 60% 40% / 70% 30% 50% 60%; }
+  }
+
+  @keyframes marqueeAnim {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(212,160,23,0.4), 0 0 20px rgba(212,160,23,0.2); }
+    50%       { box-shadow: 0 0 20px rgba(212,160,23,0.8), 0 0 40px rgba(212,160,23,0.4); }
+  }
+}
+
+@layer utilities {
+  .float        { animation: float 4s ease-in-out infinite; }
+  .blob         { animation: blobPulse 8s ease-in-out infinite; }
+  .spin-slow    { animation: spinSlow 20s linear infinite; }
+  .glow-gold    { filter: drop-shadow(0 0 12px rgba(212,160,23,0.6)); }
+  .glow-pulse   { animation: glowPulse 2s ease-in-out infinite; }
+
+  .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marqueeAnim 30s linear infinite;
+    width: max-content;
+  }
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .animated-border {
+    background: conic-gradient(from 0deg, #ECC94B, #4ECDC4, #ECC94B);
+    border-radius: 50%;
+    animation: spinSlow 8s linear infinite;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #ECC94B, #D4A017, #F5E6A3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-jade {
+    background: linear-gradient(135deg, #4ECDC4, #26A69A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
